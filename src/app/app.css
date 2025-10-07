@@ -1,0 +1,49 @@
+body { margin: 0; font-family: sans-serif; }
+.main-container { display: flex; height: 100vh; }
+.map-container { flex: 2; border-right: 1px solid #ccc; }
+.form-container { flex: 1; padding: 20px; background-color: #3c1fa5; overflow-y: auto; }
+
+.form-group { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; font-weight: bold; }
+input, select, textarea { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+.btn-submit { width: 100%; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+.btn-submit:hover { background-color: #0056b3; }
+
+/* --- Styles pour l'historique --- */
+.history-container { margin-top: 20px; padding-top: 20px; border-top: 1px solid #ddd; }
+.history-container h3 { margin-top: 0; color: #333; }
+.report-list { max-height: 300px; overflow-y: auto; }
+.report-item { display: flex; justify-content: space-between; align-items: flex-start; background-color: #fff; border: 1px solid #eee; border-radius: 5px; padding: 15px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+.report-item h4 { margin: 0 0 5px 0; color: #007bff; }
+.report-item p { margin: 0 0 10px 0; font-size: 14px; }
+.report-item small { color: #666; font-style: italic; }
+
+/* --- Style pour le bouton Supprimer --- */
+.btn-delete { background-color: #dc3545; color: white; border: none; border-radius: 4px; padding: 5px 10px; cursor: pointer; transition: background-color 0.2s; }
+.btn-delete:hover { background-color: #c82333; }
+
+/* --- Styles pour les mobiles --- */
+/* --- Styles pour les mobiles --- */
+@media (max-width: 768px) {
+  .main-container {
+    flex-direction: column;
+    height: 100vh; /* <-- MODIFIE : On garde la hauteur pleine de l'écran */
+  }
+
+  .map-container {
+    height: 40vh; /* La carte prend 40% de la hauteur de l'écran */
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .form-container {
+    flex: 1; /* <-- MODIFIE : Prend tout l'espace restant (60%) */
+    padding: 15px;
+    overflow-y: auto; /* Le contenu défilera s'il est trop long */
+  }
+
+  .history-container {
+    /* Pas besoin de max-height ici, il est dans un conteneur qui défile déjà */
+  }
+}
